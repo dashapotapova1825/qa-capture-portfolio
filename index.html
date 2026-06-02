@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Capture | Desktop-инструмент для QA</title>
+    <meta name="description" content="QA Capture — desktop-приложение для QA-инженеров: собирает скриншоты, видео, network-запросы, console-логи, storage и создаёт локальный HTML-отчёт.">
+    <meta name="keywords" content="QA Capture, QA tool, Playwright, Python, Tkinter, desktop app, HTML report, network logs, console logs">
+    <meta name="author" content="Daria Potapova">
+    <meta name="theme-color" content="#FFF9FB">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="QA Capture | Desktop-инструмент для QA">
+    <meta property="og:description" content="Приложение для сбора артефактов QA-сессии в локальный HTML-отчёт: screenshots, video, network, console и storage.">
+    <meta property="og:image" content="docs/screenshots/main-app-window.png">
+    <meta property="og:url" content="https://your-github-username.github.io/qa-capture/">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFBACF'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34'%3E%F0%9F%90%9E%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="QA Capture">
+            <span class="brand-mark">🐞</span>
+            <span>QA Capture</span>
+        </a>
+
+        <nav class="nav" aria-label="Навигация">
+            <a href="#features">Возможности</a>
+            <a href="#stack">Стек</a>
+            <a href="#workflow">Как работает</a>
+            <a href="#screenshots">Интерфейс</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <!-- Hero introduces the project as a portfolio product page. -->
+        <section class="hero section-reveal">
+            <div class="hero-content">
+                <p class="eyebrow">Pet-project · QA automation utility</p>
+                <h1>QA Capture собирает контекст бага в один локальный отчёт.</h1>
+                <p class="hero-text">
+                    Desktop-приложение для QA-инженеров: открывает сайт во встроенном Chromium,
+                    собирает network-запросы, ошибки console, local/session storage, скриншоты,
+                    видео и формирует HTML-отчёт для разработчиков.
+                </p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#screenshots">Посмотреть интерфейс</a>
+                    <a class="button secondary" href="#contacts">Связаться со мной</a>
+                </div>
+            </div>
+
+            <div class="hero-card" aria-label="Превью HTML-отчёта QA Capture">
+                <div class="window-bar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <span class="preview-icon">📄</span>
+                        <div>
+                            <strong>QA Capture Report</strong>
+                            <p>Network · Console · Storage · Скриншоты</p>
+                        </div>
+                    </div>
+                    <div class="metric-grid">
+                        <div><strong>155</strong><span>запросов</span></div>
+                        <div><strong>2</strong><span>ошибки</span></div>
+                        <div><strong>3</strong><span>скрина</span></div>
+                    </div>
+                    <div class="fake-search">Поиск: /api/orders</div>
+                    <div class="fake-row danger"></div>
+                    <div class="fake-row"></div>
+                    <div class="fake-row short"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature cards summarize the most important QA Capture capabilities. -->
+        <section id="features" class="section section-reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Что умеет</p>
+                <h2>Автоматизирует сбор артефактов тестовой сессии</h2>
+                <p>
+                    Вместо ручного копирования данных из DevTools приложение собирает всё нужное
+                    в один понятный HTML-отчёт, который удобно передать разработчику.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <span class="card-icon">🌐</span>
+                    <h3>Открытие сайта</h3>
+                    <p>Запускает тестируемый сайт во встроенном Chromium под управлением Playwright.</p>
+                </article>
+                <article class="card">
+                    <span class="card-icon">📡</span>
+                    <h3>Network-запросы</h3>
+                    <p>Собирает method, URL, status, duration, headers, query params и body preview.</p>
+                </article>
+                <article class="card">
+                    <span class="card-icon">⚠️</span>
+                    <h3>Console-логи</h3>
+                    <p>Фиксирует console errors и warnings с временем и location-данными.</p>
+                </article>
+                <article class="card">
+                    <span class="card-icon">💾</span>
+                    <h3>Storage</h3>
+                    <p>Сохраняет localStorage и sessionStorage, маскируя чувствительные значения.</p>
+                </article>
+                <article class="card">
+                    <span class="card-icon">📸</span>
+                    <h3>Скриншоты и видео</h3>
+                    <p>Позволяет сделать несколько скриншотов и записать видео пользовательского сценария.</p>
+                </article>
+                <article class="card">
+                    <span class="card-icon">📦</span>
+                    <h3>HTML + ZIP</h3>
+                    <p>Генерирует интерактивный HTML-отчёт и ZIP-архив с артефактами.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="stack" class="section split-section section-reveal">
+            <div class="section-heading left">
+                <p class="eyebrow">Технологии</p>
+                <h2>Python desktop + browser automation + локальный отчёт</h2>
+                <p>
+                    Проект сочетает desktop-разработку, автоматизацию браузера,
+                    генерацию HTML/CSS/JS-отчёта и кроссплатформенную сборку.
+                </p>
+            </div>
+
+            <div class="stack-list">
+                <span>Python</span>
+                <span>Tkinter</span>
+                <span>Playwright</span>
+                <span>PyInstaller</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>JSON</span>
+                <span>GitHub Actions</span>
+            </div>
+        </section>
+
+        <section id="role" class="section section-reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Моя роль</p>
+                <h2>Проектирование и реализация end-to-end</h2>
+            </div>
+
+            <div class="role-grid">
+                <div class="role-item">Архитектура проекта</div>
+                <div class="role-item">Desktop GUI</div>
+                <div class="role-item">Интеграция Playwright</div>
+                <div class="role-item">HTML/CSS/JS отчёт</div>
+                <div class="role-item">PyInstaller build</div>
+                <div class="role-item">GitHub Actions</div>
+                <div class="role-item">macOS/Windows paths</div>
+                <div class="role-item">Локальные app logs</div>
+            </div>
+        </section>
+
+        <!-- The workflow diagram keeps the architecture readable for portfolio visitors. -->
+        <section id="workflow" class="section section-reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Как работает</p>
+                <h2>От браузерной сессии до готового отчёта</h2>
+            </div>
+
+            <div class="workflow">
+                <div class="workflow-step">
+                    <span>1</span>
+                    <h3>GUI</h3>
+                    <p>QA вводит URL, включает preview/video и запускает сайт.</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <span>2</span>
+                    <h3>Playwright</h3>
+                    <p>Chromium открывает страницу и отдаёт события браузера.</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <span>3</span>
+                    <h3>Capture</h3>
+                    <p>Собираются network, console, storage, screenshots и video.</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <span>4</span>
+                    <h3>Report</h3>
+                    <p>Создаются HTML-отчёт, JSON-файлы и ZIP-архив.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real GUI screenshot plus a safe, static preview of the HTML report interface. -->
+        <section id="screenshots" class="section section-reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Интерфейс</p>
+                <h2>Desktop-приложение и HTML-отчёт</h2>
+                <p>
+                    Ниже показан текущий GUI приложения и встроенное превью интерфейса HTML-отчёта.
+                    Сам реальный отчёт не вставлен в репозиторий, чтобы не публиковать данные тестовой сессии.
+                </p>
+            </div>
+
+            <div class="product-shot">
+                <img src="docs/screenshots/main-app-window.png" alt="Главное окно QA Capture">
+            </div>
+
+            <div class="report-preview">
+                <div class="report-preview-header">
+                    <div>
+                        <span class="report-bug">🐞</span>
+                        <strong>QA Capture Report</strong>
+                    </div>
+                    <span>Локальный HTML-отчёт</span>
+                </div>
+                <div class="report-search">Поиск по отчёту: /api/orders</div>
+                <div class="report-stats">
+                    <div><strong>2</strong><span>Console-сообщения</span></div>
+                    <div><strong>155</strong><span>Network-запросов</span></div>
+                    <div><strong>2</strong><span>Проблемных запроса</span></div>
+                    <div><strong>20</strong><span>Важных методов</span></div>
+                </div>
+                <div class="report-table">
+                    <div class="report-row report-row-head">
+                        <span>Method</span>
+                        <span>URL</span>
+                        <span>Status</span>
+                        <span>Duration</span>
+                    </div>
+                    <div class="report-row danger">
+                        <span>POST</span>
+                        <span>/api/orders</span>
+                        <span>500</span>
+                        <span>1283 ms</span>
+                    </div>
+                    <div class="report-row">
+                        <span>GET</span>
+                        <span>/api/profile</span>
+                        <span>200</span>
+                        <span>93 ms</span>
+                    </div>
+                    <div class="report-row warning">
+                        <span>GET</span>
+                        <span>/assets/app.js</span>
+                        <span>403</span>
+                        <span>128 ms</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="section section-reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Планы</p>
+                <h2>Что планируется дальше</h2>
+            </div>
+
+            <ul class="roadmap-list">
+                <li>Подготовить аккуратный релизный пакет для macOS и Windows.</li>
+                <li>Добавить Windows `.ico` и версионирование приложения.</li>
+                <li>Улучшить UX больших HTML-отчётов: больше фильтров и быстрый поиск.</li>
+                <li>Добавить демо-видео работы приложения.</li>
+                <li>Вернуться к code signing, когда появится возможность оформить сертификаты.</li>
+            </ul>
+        </section>
+
+        <section id="contacts" class="section links-section section-reveal">
+            <div>
+                <p class="eyebrow">Контакты</p>
+                <h2>Связаться со мной</h2>
+                <p>
+                    Репозиторий пока не открыт публично, но я могу рассказать о проекте,
+                    показать демо и обсудить технические детали.
+                </p>
+            </div>
+
+            <div class="links-grid">
+                <a class="link-card" href="https://t.me/dashapotapova29" aria-label="Telegram">Telegram · @dashapotapova29</a>
+                <a class="link-card" href="mailto:darya.potapova12@yandex.ru" aria-label="Почта">Почта · darya.potapova12@yandex.ru</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>QA Capture · Desktop-инструмент для QA · Python, Playwright, Tkinter.</p>
+        <button class="back-to-top" type="button" aria-label="Наверх">↑</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
