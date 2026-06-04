@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QA Capture | Desktop-инструмент для QA</title>
-    <meta name="description" content="QA Capture — desktop-приложение для QA-инженеров: собирает скриншоты, видео, network-запросы, console-логи, storage и создаёт локальный HTML-отчёт.">
+    <meta name="description" content="QA Capture — desktop-приложение для QA-инженеров: собирает скриншоты, видео, network-запросы, console-логи, cookies, storage и создаёт локальный HTML-отчёт.">
     <meta name="keywords" content="QA Capture, QA tool, Playwright, Python, Tkinter, desktop app, HTML report, network logs, console logs">
     <meta name="author" content="Daria Potapova">
     <meta name="theme-color" content="#FFF9FB">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="QA Capture | Desktop-инструмент для QA">
-    <meta property="og:description" content="Приложение для сбора артефактов QA-сессии в локальный HTML-отчёт: screenshots, video, network, console и storage.">
+    <meta property="og:description" content="Приложение для сбора артефактов QA-сессии в локальный HTML-отчёт: screenshots, video, network, console, cookies и storage.">
     <meta property="og:image" content="docs/screenshots/main-app-window.png">
     <meta property="og:url" content="https://your-github-username.github.io/qa-capture/">
 
@@ -42,7 +42,7 @@
                 <h1>QA Capture собирает контекст бага в один локальный отчёт.</h1>
                 <p class="hero-text">
                     Desktop-приложение для QA-инженеров: открывает сайт во встроенном Chromium,
-                    собирает network-запросы, ошибки console, local/session storage, скриншоты,
+                    собирает network-запросы, ошибки console, cookies, local/session storage, скриншоты,
                     видео и формирует HTML-отчёт для разработчиков.
                 </p>
                 <div class="hero-actions">
@@ -62,13 +62,13 @@
                         <span class="preview-icon">📄</span>
                         <div>
                             <strong>QA Capture Report</strong>
-                            <p>Network · Console · Storage · Скриншоты</p>
+                            <p>Network · Console · Cookies · Storage · Скриншоты</p>
                         </div>
                     </div>
                     <div class="metric-grid">
                         <div><strong>155</strong><span>запросов</span></div>
                         <div><strong>2</strong><span>ошибки</span></div>
-                        <div><strong>3</strong><span>скрина</span></div>
+                        <div><strong>8</strong><span>cookies</span></div>
                     </div>
                     <div class="fake-search">Поиск: /api/orders</div>
                     <div class="fake-row danger"></div>
@@ -98,7 +98,7 @@
                 <article class="card">
                     <span class="card-icon">📡</span>
                     <h3>Network-запросы</h3>
-                    <p>Собирает method, URL, status, duration, headers, query params и body preview.</p>
+                    <p>Собирает method, URL, status, duration, resource type, headers, query params и body preview.</p>
                 </article>
                 <article class="card">
                     <span class="card-icon">⚠️</span>
@@ -107,8 +107,8 @@
                 </article>
                 <article class="card">
                     <span class="card-icon">💾</span>
-                    <h3>Storage</h3>
-                    <p>Сохраняет localStorage и sessionStorage, маскируя чувствительные значения.</p>
+                    <h3>Storage и cookies</h3>
+                    <p>Сохраняет localStorage, sessionStorage и cookies, маскируя чувствительные значения.</p>
                 </article>
                 <article class="card">
                     <span class="card-icon">📸</span>
@@ -118,7 +118,7 @@
                 <article class="card">
                     <span class="card-icon">📦</span>
                     <h3>HTML + ZIP</h3>
-                    <p>Генерирует интерактивный HTML-отчёт и ZIP-архив с артефактами.</p>
+                    <p>Генерирует интерактивный HTML-отчёт с поиском, фильтрами, preview больших body и ZIP-архивом.</p>
                 </article>
             </div>
         </section>
@@ -175,7 +175,7 @@
                 <div class="workflow-step">
                     <span>1</span>
                     <h3>GUI</h3>
-                    <p>QA вводит URL, включает preview/video и запускает сайт.</p>
+                    <p>QA вводит URL, включает preview/video, при необходимости закрепляет окно и запускает сайт.</p>
                 </div>
                 <div class="workflow-arrow">→</div>
                 <div class="workflow-step">
@@ -187,13 +187,13 @@
                 <div class="workflow-step">
                     <span>3</span>
                     <h3>Capture</h3>
-                    <p>Собираются network, console, storage, screenshots и video.</p>
+                    <p>Собираются network, console, cookies, storage, screenshots и video.</p>
                 </div>
                 <div class="workflow-arrow">→</div>
                 <div class="workflow-step">
                     <span>4</span>
                     <h3>Report</h3>
-                    <p>Создаются HTML-отчёт, JSON-файлы и ZIP-архив.</p>
+                    <p>Создаются HTML-отчёт с фильтрами, JSON-файлы и ZIP-архив.</p>
                 </div>
             </div>
         </section>
@@ -227,28 +227,33 @@
                     <div><strong>155</strong><span>Network-запросов</span></div>
                     <div><strong>2</strong><span>Проблемных запроса</span></div>
                     <div><strong>20</strong><span>Важных методов</span></div>
+                    <div><strong>8</strong><span>Cookies</span></div>
                 </div>
                 <div class="report-table">
                     <div class="report-row report-row-head">
                         <span>Method</span>
+                        <span>Type</span>
                         <span>URL</span>
                         <span>Status</span>
                         <span>Duration</span>
                     </div>
                     <div class="report-row danger">
                         <span>POST</span>
+                        <span>XHR</span>
                         <span>/api/orders</span>
                         <span>500</span>
                         <span>1283 ms</span>
                     </div>
                     <div class="report-row">
                         <span>GET</span>
+                        <span>Document</span>
                         <span>/api/profile</span>
                         <span>200</span>
                         <span>93 ms</span>
                     </div>
                     <div class="report-row warning">
                         <span>GET</span>
+                        <span>Script</span>
                         <span>/assets/app.js</span>
                         <span>403</span>
                         <span>128 ms</span>
@@ -264,11 +269,11 @@
             </div>
 
             <ul class="roadmap-list">
-                <li>Подготовить аккуратный релизный пакет для macOS и Windows.</li>
-                <li>Добавить Windows `.ico` и версионирование приложения.</li>
-                <li>Улучшить UX больших HTML-отчётов: больше фильтров и быстрый поиск.</li>
-                <li>Добавить демо-видео работы приложения.</li>
+                <li>Довести release packaging и автоматические сборки macOS/Windows до стабильного релизного процесса.</li>
+                <li>Добавить smoke-checklist для готовых `.app` и `.exe` artifacts.</li>
+                <li>Подготовить demo-report без чувствительных данных и добавить скриншоты HTML-отчёта.</li>
                 <li>Вернуться к code signing, когда появится возможность оформить сертификаты.</li>
+                <li>Спроектировать v2 на Electron + React, сохранив Playwright как capture engine.</li>
             </ul>
         </section>
 

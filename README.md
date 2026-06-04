@@ -2,6 +2,8 @@
 
 Одностраничная portfolio-страница проекта **QA Capture** для публикации через GitHub Pages.
 
+Страница описывает текущую v1: Python + Tkinter + Playwright desktop-приложение с локальным HTML-отчётом, Network/Console/Storage/Cookies, скриншотами, видео, фильтрами и ZIP-архивом.
+
 Эта папка содержит только публичные материалы:
 
 ```text
@@ -117,7 +119,9 @@ Email: darya.potapova12@yandex.ru
 * URL тестируемого сайта;
 * network-запросы;
 * headers;
+* cookies;
 * storage;
+* request/response body preview;
 * screenshots;
 * video;
 * другие данные тестовой сессии.
